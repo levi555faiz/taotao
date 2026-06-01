@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>桃树认养管理后台</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        * {margin:0;padding:0;box-sizing:border-box;}
+        body {background-color:#f5f7fa;font-size:14px;}
+        .admin-wrap {display:flex;height:100vh;overflow:hidden;}
+        .sidebar {width:220px;background:#2f3542;color:#fff;overflow-y:auto;flex-shrink:0;}
+        .sidebar-header {padding:18px 20px;border-bottom:1px solid #444;font-size:18px;font-weight:bold;}
+        .sidebar-menu {list-style:none;padding:0;margin-top:10px;}
+        .sidebar-menu li a {display:block;padding:12px 20px;color:#b2b9c4;text-decoration:none;transition:0.2s;}
+        .sidebar-menu li a:hover, .sidebar-menu li a.active {background:#3c4352;color:#fff;}
+        .sidebar-menu li a i {margin-right:8px;font-size:16px;}
+        .main-box {flex:1;display:flex;flex-direction:column;overflow:hidden;}
+        .top-header {height:60px;background:#fff;border-bottom:1px solid #e4e7ed;display:flex;align-items:center;justify-content:space-between;padding:0 20px;}
+        .content-box {flex:1;padding:20px;overflow-y:auto;}
+        .stat-card {background:#fff;border-radius:6px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,0.08);margin-bottom:20px;}
+        .stat-card h4 {color:#666;font-size:14px;margin-bottom:8px;font-weight:normal;}
+        .stat-card .num {font-size:28px;font-weight:bold;color:#333;margin-bottom:5px;}
+        .stat-card .tip {color:#999;font-size:12px;}
+        .table-card {background:#fff;border-radius:6px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,0.08);margin-bottom:20px;}
+        .table-card h3 {font-size:16px;margin-bottom:15px;color:#333;border-left:4px solid #409eff;padding-left:10px;}
+        table th {background:#f8f9fa;}
+        .page-item {display:none;}
+        .page-item.active {display:block;}
+    </style>
+</head>
+<body>
+<div class="admin-wrap">
+    <aside class="sidebar">
+        <div class="sidebar-header"><i class="bi bi-tree-fill"></i> 桃树认养后台</div>
+        <ul class="sidebar-menu">
+            <li><a href="#dashboard" class="menu-link active" data-page="dashboard"><i class="bi bi-house-door"></i>数据面板</a></li>
+            <li><a href="#goods" class="menu-link" data-page="goods"><i class="bi bi-box-seam"></i>商品管理</a></li>
+            <li><a href="#category" class="menu-link" data-page="category"><i class="bi bi-tags"></i>分类管理</a></li>
+            <li><a href="#order" class="menu-link" data-page="order"><i class="bi bi-cart-check"></i>订单管理</a></li>
+            <li><a href="#user" class="menu-link" data-page="user"><i class="bi bi-people"></i>用户管理</a></li>
+            <li><a href="#tree" class="menu-link" data-page="tree"><i class="bi bi-tree"></i>桃树管理</a></li>
+            <li><a href="#permission" class="menu-link" data-page="permission"><i class="bi bi-shield-lock"></i>权限管理</a></li>
+        </ul>
+    </aside>
+
+    <div class="main-box">
+        <header class="top-header">
+            <div>当前页面：<span id="currentPageName">数据面板</span></div>
+            <div><span class="me-3">管理员Admin</span><button class="btn btn-sm btn-outline-secondary">退出登录</button></div>
+        </header>
+
+        <div class="content-box">
+            <!-- 数据面板（横排双表格） -->
+            <div class="page-item active" id="dashboard">
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-2 col-md-4"><div class="stat-card"><h4>今日桃树认领数</h4><div class="num">12</div><div class="tip">总数：328</div></div></div>
+                    <div class="col-lg-2 col-md-4"><div class="stat-card"><h4>今日订单</h4><div class="num">27</div><div class="tip">总数：1652</div></div></div>
+                    <div class="col-lg-2 col-md-4"><div class="stat-card"><h4>今日销售额</h4><div class="num">¥4680</div><div class="tip">累计：¥268900</div></div></div>
+                    <div class="col-lg-2 col-md-4"><div class="stat-card"><h4>商品总数</h4><div class="num">46</div><div class="tip">在售：39</div></div></div>
+                    <div class="col-lg-2 col-md-4"><div class="stat-card"><h4>用户总数</h4><div class="num">896</div><div class="tip">今日新增：18</div></div></div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="table-card">
+                            <h3>桃树认领订单</h3>
+                            <div class="mb-3"><input type="text" class="form-control d-inline-block w-50 me-2" placeholder="搜索订单号/用户"><button class="btn btn-primary">搜索</button><button class="btn btn-outline-primary">全部</button></div>
+                            <table class="table table-bordered table-hover text-sm"><thead><tr><th>订单号</th><th>用户</th><th>桃树</th><th>时间</th><th>操作</th></tr></thead>
+                            <tbody>
+                                <tr><td>TS20260601001</td><td>张烁</td><td>TS-0018</td><td>06-01 09:23</td><td><button class="btn btn-sm btn-info">详情</button></td></tr>
+                                <tr><td>TS20260601002</td><td>乐随</td><td>TS-0022</td><td>06-01 10:12</td><td><button class="btn btn-sm btn-info">详情</button></td></tr>
+                                <tr><td>TS20260601003</td><td>聆儿</td><td>TS-0035</td><td>06-01 11:40</td><td><button class="btn btn-sm btn-info">详情</button></td></tr>
+                            </tbody></table>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="table-card">
+                            <h3>商品销售订单</h3>
+                            <div class="mb-3"><input type="text" class="form-control d-inline-block w-50 me-2" placeholder="搜索订单号/用户"><button class="btn btn-primary">搜索</button><button class="btn btn-outline-primary">全部</button></div>
+                            <table class="table table-bordered table-hover text-sm"><thead><tr><th>订单号</th><th>金额</th><th>状态</th><th>时间</th><th>操作</th></tr></thead>
+                            <tbody>
+                                <tr><td>FCMT005</td><td>¥368</td><td><span class="badge bg-success">完成</span></td><td>08:45</td><td><button class="btn btn-sm btn-info">详情</button></td></tr>
+                                <tr><td>FCMT006</td><td>¥128</td><td><span class="badge bg-warning">未完成</span></td><td>11:02</td><td><button class="btn btn-sm btn-info">详情</button></td></tr>
+                                <tr><td>FCMT007</td><td>¥258</td><td><span class="badge bg-success">完成</span></td><td>14:30</td><td><button class="btn btn-sm btn-info">详情</button></td></tr>
+                            </tbody></table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 商品管理 -->
+            <div class="page-item" id="goods">
+                <div class="table-card">
+                    <div class="d-flex justify-content-between mb-3"><h3>商品列表</h3><button class="btn btn-success">+ 新增商品</button></div>
+                    <table class="table table-bordered"><thead><tr><th>ID</th><th>商品名称</th><th>分类</th><th>价格</th><th>库存</th><th>状态</th><th>操作</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>水蜜桃5斤礼盒</td><td>鲜果礼盒</td><td>¥128</td><td>236</td><td><span class="badge bg-success">在售</span></td><td><button class="btn btn-sm btn-primary">编辑</button> <button class="btn btn-sm btn-danger">下架</button></td></tr>
+                        <tr><td>2</td><td>蟠桃精品装</td><td>鲜果礼盒</td><td>¥158</td><td>182</td><td><span class="badge bg-success">在售</span></td><td><button class="btn btn-sm btn-primary">编辑</button> <button class="btn btn-sm btn-danger">下架</button></td></tr>
+                        <tr><td>3</td><td>桃树认养一年</td><td>认养服务</td><td>¥999</td><td>99</td><td><span class="badge bg-success">在售</span></td><td><button class="btn btn-sm btn-primary">编辑</button> <button class="btn btn-sm btn-danger">下架</button></td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+
+            <!-- 分类管理 -->
+            <div class="page-item" id="category">
+                <div class="table-card">
+                    <div class="d-flex justify-content-between mb-3"><h3>商品分类</h3><button class="btn btn-success">+ 新增分类</button></div>
+                    <table class="table table-bordered"><thead><tr><th>ID</th><th>分类名称</th><th>排序</th><th>操作</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>鲜果礼盒</td><td>1</td><td><button class="btn btn-sm btn-primary">编辑</button> <button class="btn btn-sm btn-danger">删除</button></td></tr>
+                        <tr><td>2</td><td>认养服务</td><td>2</td><td><button class="btn btn-sm btn-primary">编辑</button> <button class="btn btn-sm btn-danger">删除</button></td></tr>
+                        <tr><td>3</td><td>果树周边</td><td>3</td><td><button class="btn btn-sm btn-primary">编辑</button> <button class="btn btn-sm btn-danger">删除</button></td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+
+            <!-- 订单管理 -->
+            <div class="page-item" id="order">
+                <div class="table-card"><h3>全部订单管理</h3>
+                    <table class="table table-bordered"><thead><tr><th>订单号</th><th>用户</th><th>金额</th><th>类型</th><th>状态</th><th>操作</th></tr></thead>
+                    <tbody>
+                        <tr><td>FCMT20260601005</td><td>张烁</td><td>¥368</td><td>果品零售</td><td><span class="badge bg-success">已完成</span></td><td><button class="btn btn-sm btn-info">详情</button></td></tr>
+                        <tr><td>FCMT20260601006</td><td>乐随</td><td>¥128</td><td>果品零售</td><td><span class="badge bg-warning">未完成</span></td><td><button class="btn btn-sm btn-info">详情</button></td></tr>
+                        <tr><td>TS20260601001</td><td>聆儿</td><td>¥999</td><td>桃树认养</td><td><span class="badge bg-success">已完成</span></td><td><button class="btn btn-sm btn-info">详情</button></td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+
+            <!-- 用户管理 -->
+            <div class="page-item" id="user">
+                <div class="table-card">
+                    <div class="d-flex justify-content-between mb-3"><h3>用户列表</h3><button class="btn btn-success">+ 新增用户</button></div>
+                    <table class="table table-bordered"><thead><tr><th>用户ID</th><th>姓名</th><th>手机号</th><th>注册时间</th><th>状态</th><th>操作</th></tr></thead>
+                    <tbody>
+                        <tr><td>U10086</td><td>路丙雪</td><td>13800138000</td><td>2026-05-12</td><td><span class="badge bg-success">正常</span></td><td><button class="btn btn-sm btn-primary">编辑</button> <button class="btn btn-sm btn-secondary">禁用</button></td></tr>
+                        <tr><td>U10092</td><td>张佳成</td><td>13900139000</td><td>2026-05-15</td><td><span class="badge bg-success">正常</span></td><td><button class="btn btn-sm btn-primary">编辑</button> <button class="btn btn-sm btn-secondary">禁用</button></td></tr>
+                        <tr><td>U10105</td><td>付家瑞</td><td>13700137000</td><td>2026-05-20</td><td><span class="badge bg-success">正常</span></td><td><button class="btn btn-sm btn-primary">编辑</button> <button class="btn btn-sm btn-secondary">禁用</button></td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+
+            <!-- 桃树管理 -->
+            <div class="page-item" id="tree">
+                <div class="table-card">
+                    <div class="d-flex justify-content-between mb-3"><h3>桃树信息管理</h3><button class="btn btn-success">+ 录入桃树</button></div>
+                    <table class="table table-bordered"><thead><tr><th>编号</th><th>树龄</th><th>状态</th><th>认领用户</th><th>操作</th></tr></thead>
+                    <tbody>
+                        <tr><td>TS-0018</td><td>8年</td><td><span class="badge bg-success">已认领</span></td><td>聆儿</td><td><button class="btn btn-sm btn-info">详情</button> <button class="btn btn-sm btn-primary">编辑</button></td></tr>
+                        <tr><td>TS-0022</td><td>10年</td><td><span class="badge bg-success">已认领</span></td><td>可鑫</td><td><button class="btn btn-sm btn-info">详情</button> <button class="btn btn-sm btn-primary">编辑</button></td></tr>
+                        <tr><td>TS-0035</td><td>5年</td><td><span class="badge bg-secondary">未认领</span></td><td>-</td><td><button class="btn btn-sm btn-primary">编辑</button> <button class="btn btn-sm btn-danger">删除</button></td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+
+            <!-- 权限管理 -->
+            <div class="page-item" id="permission">
+                <div class="table-card">
+                    <div class="d-flex justify-content-between mb-3"><h3>管理员账号</h3><button class="btn btn-success">+ 新增管理员</button></div>
+                    <table class="table table-bordered"><thead><tr><th>ID</th><th>账号</th><th>昵称</th><th>角色</th><th>创建时间</th><th>操作</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>admin</td><td>超级管理员</td><td>超级管理员</td><td>2026-01-01</td><td><button class="btn btn-sm btn-primary">修改密码</button></td></tr>
+                        <tr><td>2</td><td>operator</td><td>运营人员</td><td>操作员</td><td>2026-02-10</td><td><button class="btn btn-sm btn-primary">编辑</button> <button class="btn btn-sm btn-danger">删除</button></td></tr>
+                        <tr><td>3</td><td>finance</td><td>财务人员</td><td>财务</td><td>2026-03-05</td><td><button class="btn btn-sm btn-primary">编辑</button> <button class="btn btn-sm btn-danger">删除</button></td></tr>
+                    </tbody></table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const menuLinks = document.querySelectorAll('.menu-link');
+const pageItems = document.querySelectorAll('.page-item');
+const pageNameDom = document.getElementById('currentPageName');
+const pageNameMap = {dashboard:"数据面板",goods:"商品管理",category:"分类管理",order:"订单管理",user:"用户管理",tree:"桃树管理",permission:"权限管理"};
+menuLinks.forEach(link=>{link.addEventListener('click',function(e){e.preventDefault();
+    menuLinks.forEach(l=>l.classList.remove('active'));pageItems.forEach(p=>p.classList.remove('active'));
+    this.classList.add('active');const target= this.getAttribute('data-page');
+    document.getElementById(target).classList.add('active');pageNameDom.innerText=pageNameMap[target];})});
+document.querySelectorAll('.btn').forEach(btn=>{btn.addEventListener('click',()=>alert("操作已触发"))});
+</script>
+</body>
+</html>
